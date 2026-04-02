@@ -18,7 +18,6 @@ public class ConsumoRepository {
         return listaConsumos;
     }
 
-//-----------------------------------------------------------------------
     public Consumo buscarPorId(Integer id){
         for (Consumo consumo : listaConsumos){
             if (consumo.getId() == id){
@@ -27,8 +26,7 @@ public class ConsumoRepository {
         }
         return null;
     }
-        
-//--------------------------------------------------------------
+
     // Para otros casos o actividades si se pide la validacion para otros
     // metodos me sirve hacerlo separado
 

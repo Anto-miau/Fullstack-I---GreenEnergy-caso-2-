@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.exampleGreenEnergy.GreenEnergy.model.Consumo;
 import com.exampleGreenEnergy.GreenEnergy.service.ConsumoService;
 
+
 @RestController
 @RequestMapping("api/v1/consumos")
 public class ConsumoController {
@@ -25,8 +26,6 @@ public class ConsumoController {
     public List<Consumo> listaConsumo(){
         return consumoService.getConsumos();
     }
-
-    // le cambié "equipaje" a String para que devuelva el mensaje del service
 
     @PostMapping
     public Consumo agregarConsumo(@RequestBody Consumo consumo){
@@ -47,4 +46,15 @@ public class ConsumoController {
     public String eliminarEquipaje(@PathVariable Integer id){
         return consumoService.deleteConsumo(id);
     }
+
+    @GetMapping("/total/{id}")
+    public int totalAPagar(@PathVariable Integer id) {
+        return consumoService.getTotalAPagar(id);
+    }
+
+    
+
+
+
+    
 }

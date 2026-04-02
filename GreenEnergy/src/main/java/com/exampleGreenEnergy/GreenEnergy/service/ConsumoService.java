@@ -21,22 +21,7 @@ public class ConsumoService {
     public Consumo saveConsumo(Consumo consumo) {
         return consumoRepository.guardar(consumo);
     }
-
-    /*     // sacamos equipaje y colocamos string
-    public String saveEquipaje(Equipaje equipaje) {
-    // primero colocar o llamar a la validacion o metodo
-    String resultado = equipajeRepository.restriccion(equipaje);
-
-    if ("no".equals(resultado)) {
-      // if return no en la validacion o metodo del repository,
-      // retornamos un mensaje de limite.
-      return "Se ha alcanzado el límite de capacidad (500 kg). No se puede registrar más equipaje.";
-    }
-        equipajeRepository.guardar(equipaje);
-        return "Equipaje registrado correctamente.";
-    }*/
     
-
     public Consumo updateConsumo(Consumo consumo) {
         return consumoRepository.actualizar(consumo);
     }
@@ -50,4 +35,59 @@ public class ConsumoService {
     public Consumo getConsumo(Integer id) {
         return consumoRepository.buscarPorId(id);
     }
+
+    // desafíos--------------------------------------------
+
+/*  Valor Base: Cada kWh tiene un valor de $100.
+    public int valorBaseKW(Consumo consumo){
+        return consumo.getKWhConsumidos() * 100;
+    }
+*/
+
+    //OPCION 2: (mejor por si cambian la constante 100 a otro valor)
+    
+    
+    private static final int VALOR_BASE = 100;
+
+    //Primero calculas el total base (kWh × tarifa).
+    public int calcularTotalBase(Consumo consumo) {
+        return consumo.getKWhConsumidos() * VALOR_BASE;
+    } 
+
+    //Luego aplicas el recargo del 20% si el consumo supera los 250.
+    public int recargoSobreConsumo(Consumo consumo){
+        //declarare la variable total como INT para que no sea decimal
+        int total = calcularTotalBase(consumo);
+        if(consumo.getKWhConsumidos() > 250) {
+            total = (int)(total * 1.2);
+        }
+        return total;
+    }
+
+    private static final int CARGO_INVIERNO = 5000;
+    //Finalmente, revisas si corresponde el cargo de invierno.
+    public int cargoInvierno(int total, Consumo consumo){
+        if(consumo.getMes().equals("Julio") || consumo.getMes().equals("Agosto")){
+            total = total + CARGO_INVIERNO;
+        }
+        return total;
+    }
+
+    public int totalAPagar(Consumo consumo) {
+    // Primero aplicas el recargo sobre el consumo
+    int totalConRecargo = recargoSobreConsumo(consumo);
+    // Luego pasas ese resultado al método de cargo de invierno
+    int totalFinal = cargoInvierno(totalConRecargo, consumo);
+    // Devuelves el total final
+    return totalFinal;  
+    }
+
+    public int getTotalAPagar(Integer id) {
+    Consumo consumo = getConsumo(id); // reutilizas tu propio método
+    return totalAPagar(consumo);
+    }
+
+
+
+
 }
